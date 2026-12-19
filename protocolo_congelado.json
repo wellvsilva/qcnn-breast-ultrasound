@@ -1,0 +1,86 @@
+{
+ "data_congelamento": "2026-12-17",
+ "regra": "Todos os modelos e variantes usam exatamente este protocolo; nenhum resultado parcial entra em comparação.",
+ "seeds": [
+  42,
+  123,
+  2024,
+  7,
+  55,
+  11,
+  77,
+  314,
+  999,
+  1234
+ ],
+ "fontes_de_aleatoriedade": {
+  "init/lotes/aumento": "seed",
+  "spsa": "seed+1000",
+  "tta": "seed+2000",
+  "controles": "seed+3000"
+ },
+ "treino": {
+  "n_epochs": 150,
+  "lr_head": 0.001,
+  "lr_backbone": 0.0001,
+  "lr_q": 0.005,
+  "wd": 0.001,
+  "dropout": 0.3,
+  "paciencia": 10,
+  "batch": 32
+ },
+ "agendador": "StepLR(passo=22, gamma=0.5), independente do teto de épocas",
+ "early_stopping": "AUC de validação suavizada por média móvel de 3 épocas; paciência 10; teto 150; melhor estado restaurado",
+ "avaliacao": "TTA de 8 vistas com limiar escolhido só na validação (grade 0,15 a 0,83, passo 0,02, F1 maligno) E sem TTA com limiar 0,5",
+ "classe_positiva": "maligno (rótulo 0)",
+ "particoes": {
+  "treino": {
+   "n": 546,
+   "maligno": 147,
+   "normal_benigno": 399,
+   "prop_maligno": 0.2692307692307692
+  },
+  "validacao": {
+   "n": 78,
+   "maligno": 21,
+   "normal_benigno": 57,
+   "prop_maligno": 0.2692307692307692
+  },
+  "teste": {
+   "n": 156,
+   "maligno": 42,
+   "normal_benigno": 114,
+   "prop_maligno": 0.2692307692307692
+  }
+ },
+ "threads_torch": 4,
+ "dispositivo": "cpu",
+ "estimador_quantico_qiskit": "StatevectorEstimator, default_precision=0.0 (exato), SPSA com seed fixa",
+ "pacotes": {
+  "torch": "2.15.0",
+  "timm": "1.0.32",
+  "qiskit": "1.4.6",
+  "qiskit-algorithms": "0.4.0",
+  "qiskit-machine-learning": "0.8.4",
+  "pennylane": "0.45.1",
+  "medmnist": "3.0.2",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.4.6",
+  "scipy": "1.15.3"
+ },
+ "python": "3.13.3",
+ "so": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "sha256_qcnn_lib_no_congelamento": "fb8f08426ece045373de248db3dd9803f72f523810ee5d2887ef1862b5ef8187",
+ "dataset": {
+  "nome": "BreastMNIST (MedMNIST v3, 224x224, divisão oficial)",
+  "origem": "https://zenodo.org/records/10519652",
+  "licenca": "CC BY 4.0",
+  "arquivos": {
+   "breastmnist_224.npz": {
+    "md5": "b56378a6eefa9fed602bb16d192d4c8b",
+    "sha256": "833ebdedcee2fd9aec6e242b0c59af91410302d9b6247a012bd71af51ac867bb",
+    "bytes": 30903564
+   }
+  }
+ }
+}

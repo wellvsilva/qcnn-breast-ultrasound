@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+venv_hw/
+# Large artifacts (distributed separately via Zenodo)
+*.pt
+resultados_*/**/*.pt
+features_vit_congelado.npz
+resultados_kernel/
+# Credentials: never commit
+.qiskit/
+qiskit-ibm.json
+.env
+*.token
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+# Local logs
+logs/
+*.log

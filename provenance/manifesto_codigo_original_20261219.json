@@ -1,0 +1,62 @@
+{
+ "qcnn_lib.py": {
+  "sha256": "fb8f08426ece045373de248db3dd9803f72f523810ee5d2887ef1862b5ef8187",
+  "modificado": "2026-12-17 10:57"
+ },
+ "qcnn_var.py": {
+  "sha256": "595789f5d7fd473256a52f373840a96c7ffa07adc72598152f6d9cecb599b0f3",
+  "modificado": "2026-12-17 14:27"
+ },
+ "qcnn_var2.py": {
+  "sha256": "b6b9a838dfce900790feedef1f98da0cf1bb02b27af3fef029f74f714564fa60",
+  "modificado": "2026-12-18 10:36"
+ },
+ "qcnn_kernel.py": {
+  "sha256": "6a712eb319c0a82a256a922b627ac8e037e9ab559afa1d38d1a848ae5c4583e9",
+  "modificado": "2026-12-18 18:12"
+ },
+ "run_all.py": {
+  "sha256": "3bc2ef4202fc7f91aad8dd85d248252687ce2758cddf52549ec2a5f2c51d4243",
+  "modificado": "2026-12-17 10:47"
+ },
+ "run_var.py": {
+  "sha256": "dc616e55158c2213fcd726111d8379e05ebb26f627cb881f18d03c625b037f6a",
+  "modificado": "2026-12-18 10:22"
+ },
+ "analise.py": {
+  "sha256": "516601043d847753cb52061ce7bb9b37c2eb89fd18b6f3ffae1a14a947778f4d",
+  "modificado": "2026-12-17 14:12"
+ },
+ "metricas_novas.py": {
+  "sha256": "da8e219a13860ca6a574d061742ef00a4ce7a562bada4a31c848d7d8b1ae202d",
+  "modificado": "2026-12-18 23:50"
+ },
+ "ruido/etapa1_extrair.py": {
+  "sha256": "e022dfef22a815aeebba7db8fc3615944dff08d8cba69bf03b87ca2e0f65e5a9",
+  "modificado": "2026-12-18 22:34"
+ },
+ "ruido/etapa2_simular.py": {
+  "sha256": "00b852d07f7dc23709748fd0d4527c3f00c3be7cec49ddce7f317fa2009d45f9",
+  "modificado": "2026-12-18 22:34"
+ },
+ "ruido/etapa4_hardware.py": {
+  "sha256": "77105e37d51e8a2e3a5d6d1272a90da1ffb0030cd6b40815ee5b9e745a629645",
+  "modificado": "2026-12-19 11:21"
+ },
+ "ruido/etapa5_hw_resultado.py": {
+  "sha256": "9b5610ddb285d1135828b3932adeb99f1904119afa01f2951bb2f8fcc62f30cd",
+  "modificado": "2026-12-19 11:21"
+ },
+ "ruido/etapa6_simular_mesmos_pontos.py": {
+  "sha256": "e2c5665fa0df48d66b119769f4484c38e1557dc3066576090cc5249e72418f08",
+  "modificado": "2026-12-19 11:44"
+ },
+ "ruido/etapa7_propagar.py": {
+  "sha256": "d71f20c8eb00f735dd942a0f36bc011aa33f3aa1f0fbcd1a2b2d6bd87e051055",
+  "modificado": "2026-12-19 12:37"
+ },
+ "protocolo_congelado.json": {
+  "sha256": "20d373a53d063110c55e9ed72168fec2134059a6622d99ebe3179c4a069095b1",
+  "modificado": "2026-12-17 11:29"
+ }
+}

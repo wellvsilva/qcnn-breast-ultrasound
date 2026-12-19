@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software or these results, please cite the article below and the archived release."
+title: "Code and results for: Controlled evaluation of hybrid classical-quantum classifiers on breast ultrasound images: classical equivalents, seed variance, and sensitivity to quantum hardware noise"
+type: software
+authors:
+  - family-names: "da Silva"
+    given-names: "Wellington Viana"
+    orcid: "https://orcid.org/0000-0002-9341-8726"
+    affiliation: "Instituto Federal de Educação, Ciência e Tecnologia do Piauí (IFPI)"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: MIT
+repository-code: "https://github.com/wellvsilva/qcnn-breast-ultrasound"
+keywords:
+  - quantum machine learning
+  - hybrid quantum-classical neural network
+  - breast ultrasound
+  - BreastMNIST
+  - reproducibility
+  - quantum hardware noise
+preferred-citation:
+  type: article
+  title: "Controlled evaluation of hybrid classical-quantum classifiers on breast ultrasound images: classical equivalents, seed variance, and sensitivity to quantum hardware noise"
+  authors:
+    - family-names: "da Silva"
+      given-names: "Wellington Viana"
+      orcid: "https://orcid.org/0000-0002-9341-8726"
+  journal: "Quantum Machine Intelligence"
+  status: "in-preparation"
+  year: 2026
