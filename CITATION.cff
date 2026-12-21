@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-9341-8726"
     affiliation: "Instituto Federal de Educação, Ciência e Tecnologia do Piauí (IFPI)"
 version: "1.0.0"
-date-released: "2026-12-19"
+date-released: "2026-12-21"
 license: MIT
 repository-code: "https://github.com/wellvsilva/qcnn-breast-ultrasound"
 keywords:
