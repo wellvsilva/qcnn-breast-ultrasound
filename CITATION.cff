@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or these results, please cite the article below and the archived release."
-title: "Code and results for: Controlled evaluation of hybrid classical-quantum classifiers on breast ultrasound images: classical equivalents, seed variance, and sensitivity to quantum hardware noise"
+title: "Code and results for: Controlled evaluation of hybrid quantum-classical classifiers on breast ultrasound images: classical equivalents, seed variance, and sensitivity to quantum hardware noise"
 type: software
 authors:
   - family-names: "da Silva"
@@ -21,7 +21,7 @@ keywords:
   - quantum hardware noise
 preferred-citation:
   type: article
-  title: "Controlled evaluation of hybrid classical-quantum classifiers on breast ultrasound images: classical equivalents, seed variance, and sensitivity to quantum hardware noise"
+  title: "Controlled evaluation of hybrid quantum-classical classifiers on breast ultrasound images: classical equivalents, seed variance, and sensitivity to quantum hardware noise"
   authors:
     - family-names: "da Silva"
       given-names: "Wellington Viana"
