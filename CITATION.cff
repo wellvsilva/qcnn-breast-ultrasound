@@ -10,6 +10,7 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-21"
 license: MIT
+doi: "10.5281/zenodo.25500237"
 repository-code: "https://github.com/wellvsilva/qcnn-breast-ultrasound"
 keywords:
   - quantum machine learning

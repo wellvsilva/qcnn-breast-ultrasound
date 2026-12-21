@@ -1,5 +1,8 @@
 # Controlled evaluation of hybrid classical-quantum classifiers on breast ultrasound images
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25500237.svg)](https://doi.org/10.5281/zenodo.25500237)
+
+
 Code, per-seed results and hardware-noise data for the article **"Controlled evaluation of hybrid classical-quantum classifiers on breast
 ultrasound images: classical equivalents, seed variance, and sensitivity to quantum hardware noise"**
 (authors and DOI: see `CITATION.cff`, to be filled in by the author).
