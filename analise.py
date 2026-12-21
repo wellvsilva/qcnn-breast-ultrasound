@@ -33,8 +33,8 @@ T = {
  "q_classico": ("ViT+mini-rede", "ViT+mini-network"),
  "hibrido": ("ViT+QCNN (SPSA)", "ViT+QCNN (SPSA)"),
  "q_only": ("ViT+QCNN isolada", "ViT+QCNN alone"),
- "curto": {"classico": ("linear", "ViT+linear"), "mlp": ("MLP", "ViT+MLP"), "q_classico": ("mini-rede", "ViT+mini-network"),
-           "hibrido": ("QCNN (SPSA)", "ViT+QCNN (SPSA)"), "q_only": ("QCNN isolada", "ViT+QCNN alone")},
+ "curto": {"classico": ("ViT+linear", "ViT+linear"), "mlp": ("ViT+MLP", "ViT+MLP"), "q_classico": ("ViT+mini-rede", "ViT+mini-network"),
+           "hibrido": ("ViT+QCNN (SPSA)", "ViT+QCNN (SPSA)"), "q_only": ("ViT+QCNN isolada", "ViT+QCNN alone")},
  "epoca": ("Época", "Epoch"), "perda": ("Perda de treino (ponderada)", "Training loss (weighted)"),
  "aucval": ("AUC de validação (suavizada)", "Validation AUC (smoothed)"), "melhor": ("Melhor época", "Best epoch"),
  "acc": ("Acurácia", "Accuracy"), "auc": ("AUC", "AUC"), "sens": ("Sensibilidade (maligno)", "Sensitivity (malignant)"),
@@ -56,6 +56,10 @@ def t(k, sub=None):
 def nome(m, curto=False):
     return T["curto"][m][0 if LANG == "pt" else 1] if curto else T[m][0 if LANG == "pt" else 1]
 
+import locale
+if LANG == "pt":
+    try: locale.setlocale(locale.LC_NUMERIC, "pt_BR.UTF-8"); matplotlib.rcParams["axes.formatter.use_locale"] = True
+    except locale.Error: pass
 plt.rcParams.update({"font.family": ["Arial", "Helvetica", "DejaVu Sans"], "font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 8,
                      "ytick.labelsize": 8, "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.linewidth": 0.6, "lines.linewidth": 1.2, "pdf.fonttype": 42, "ps.fonttype": 42,
@@ -142,7 +146,7 @@ def fig_teste(prot, nome_):
             if fora.any():  # outside the axis range: mark at the edge with an arrow and the value
                 borda = ylo + 0.012 * (yhi - ylo) if v[fora].mean() < ylo else yhi - 0.012 * (yhi - ylo)
                 ax.scatter([i], [borda], color=COR[m], marker=MARC[m], s=14, zorder=3, clip_on=False)
-                ax.annotate(("↓ " if borda < (ylo + yhi) / 2 else "↑ ") + f"{v[fora].mean():.2f}", (i, borda), textcoords="offset points",
+                ax.annotate(("↓ " if borda < (ylo + yhi) / 2 else "↑ ") + (f"{v[fora].mean():.2f}".replace(".", ",") if LANG == "pt" else f"{v[fora].mean():.2f}"), (i, borda), textcoords="offset points",
                             xytext=(0, 7 if borda < (ylo + yhi) / 2 else -11), ha="center", fontsize=8, color="#52514e")
             lo, hi = ic_t(v)
             if ylo <= v.mean() <= yhi:

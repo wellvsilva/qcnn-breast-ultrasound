@@ -7,12 +7,12 @@ import sys
 LANG = sys.argv[sys.argv.index("--lang")+1] if "--lang" in sys.argv else "pt"   # --lang pt|en (en writes to overleaf_en/figuras and only generates the hybrid figure)
 PASTA = "overleaf_en" if LANG == "en" else "overleaf_pt"
 _EN = {"Imagem de ultrassom":"Ultrasound image","Extrator ViT-tiny":"ViT-tiny extractor","Congelado":"Frozen",
- "trechos, posições, blocos 1 a 9\n4.189.440 parâmetros":"patches, positions, blocks 1 to 9\n4,189,440 parameters",
- "Treinável":"Trainable","blocos 10 a 12 e norma final\n1.334.976 parâmetros":"blocks 10 to 12 and final norm\n1,334,976 parameters",
+ "trechos, posições, blocos 1 a 9\n4 189 440 parâmetros":"patches, positions, blocks 1 to 9\n4,189,440 parameters",
+ "Treinável":"Trainable","blocos 10 a 12 e norma final\n1 334 976 parâmetros":"blocks 10 to 12 and final norm\n1,334,976 parameters",
  "Vetor de atributos":"Feature vector","192 dimensões":"192 dimensions","Módulo clássico":"Classical module","Módulo quântico":"Quantum module",
- "Camada densa":"Dense layer","Linear 192 → 32 e ReLU\n6.176 parâmetros":"Linear 192 → 32 and ReLU\n6,176 parameters",
+ "Camada densa":"Dense layer","Linear 192 → 32 e ReLU\n6 176 parâmetros":"Linear 192 → 32 and ReLU\n6,176 parameters",
  "Fusão":"Fusion","Linear 32 → 2 e softmax":"Linear 32 → 2 and softmax","66 parâmetros":"66 parameters",
- "Redução e codificação":"Reduce and encode","Linear 192 → 6, π·tanh\n1.158 parâmetros":"Linear 192 → 6, π·tanh\n1,158 parameters",
+ "Redução e codificação":"Reduce and encode","Linear 192 → 6, π·tanh\n1 158 parâmetros":"Linear 192 → 6, π·tanh\n1,158 parameters",
  "Circuito QCNN":"QCNN circuit","6 qubits\n25 parâmetros":"6 qubits\n25 parameters","Leitura de ⟨Z₀⟩":"Readout of ⟨Z₀⟩",
  "Clássico treinável":"Trainable classical","Circuito quântico":"Quantum circuit","Leitura e projeção":"Readout and projection"}
 def TR(t): return _EN.get(t, t) if (LANG == "en" and t is not None) else t
@@ -67,8 +67,8 @@ def topo(f):
     """Image + ViT-tiny extractor + feature vector. Returns the y coordinate of the vector base (origin y=0)."""
     f.caixa(cen(7.2),10.0,7.2,1.5,AZ,"Imagem de ultrassom","224 × 224 pixels"); f.seta((cx,10.0),(cx,9.1))
     f.moldura(cen(10.0),2.2,10.0,6.9,"Extrator ViT-tiny")
-    f.caixa(cen(8.4),5.9,8.4,2.0,CZ,"Congelado","trechos, posições, blocos 1 a 9\n4.189.440 parâmetros")
-    f.caixa(cen(8.4),2.9,8.4,2.0,AZ,"Treinável","blocos 10 a 12 e norma final\n1.334.976 parâmetros")
+    f.caixa(cen(8.4),5.9,8.4,2.0,CZ,"Congelado","trechos, posições, blocos 1 a 9\n4 189 440 parâmetros")
+    f.caixa(cen(8.4),2.9,8.4,2.0,AZ,"Treinável","blocos 10 a 12 e norma final\n1 334 976 parâmetros")
     f.seta((cx,5.9),(cx,5.2)); f.seta((cx,2.2),(cx,1.45))
     f.caixa(cen(5.6),0.0,5.6,1.2,AZ,"Vetor de atributos","192 dimensões")
     return 0.0
@@ -79,7 +79,7 @@ def so_classico(f,y0,blocos):
         h=1.9; y-=h+DY; f.caixa(cen(7.2),y,7.2,h,cor,t,sp)
         if i<len(blocos)-1: f.seta((cx,y),(cx,y-0.5)); y-=0.5
     return f
-def hibrido(f,y0,qb,cl=("Camada densa","Linear 192 → 32 e ReLU\n6.176 parâmetros",AZ),fusao="soma",marc=True):
+def hibrido(f,y0,qb,cl=("Camada densa","Linear 192 → 32 e ReLU\n6 176 parâmetros",AZ),fusao="soma",marc=True):
     yb=y0-0.55; f.lin((cx,y0),(cx,yb)); f.jun((cx,yb)); f.lin((xc,yb),(xq,yb))
     ftop=yb-0.55; f.seta((xc,yb),(xc,ftop)); f.seta((xq,yb),(xq,ftop))
     top=ftop-0.8
@@ -106,13 +106,13 @@ def hibrido(f,y0,qb,cl=("Camada densa","Linear 192 → 32 e ReLU\n6.176 parâmet
     for i,(cor,tx) in enumerate(([(CZ,"Congelado"),(AZ,"Clássico treinável"),(VM,"Circuito quântico"),(LA,"Redução e codificação"),(RX,"Leitura e projeção"),(TQ,"Fusão")] if LANG=="en" else [(CZ,"Congelado"),(AZ,"Clássico treinável"),(LA,"Redução e codificação"),(VM,"Circuito quântico"),(RX,"Leitura e projeção"),(TQ,"Fusão")])):
         f.chave(([0.8,8.2][i%2] if LANG=="en" else -0.5+(i%3)*5.7),ly-((i//2) if LANG=="en" else (i//3))*0.75,cor,tx)
     return f
-RED=("Redução e codificação","Linear 192 → 6, π·tanh\n1.158 parâmetros",LA)
+RED=("Redução e codificação","Linear 192 → 6, π·tanh\n1 158 parâmetros",LA)
 def novo(): f=Fig(); y0=topo(f); return f,y0
 F={}
 # 1 linear
 f,y0=novo(); so_classico(f,y0,[("Camada de saída","Linear 192 → 2 e softmax\n386 parâmetros",AZ)]); F["fig_arq_linear"]=f
 # 2 mlp
-f,y0=novo(); so_classico(f,y0,[("Módulo clássico","Linear 192 → 32 e ReLU\n6.176 parâmetros",AZ),("Camada de saída","Linear 32 → 2 e softmax\n66 parâmetros",AZ)]); F["fig_arq_mlp"]=f
+f,y0=novo(); so_classico(f,y0,[("Módulo clássico","Linear 192 → 32 e ReLU\n6 176 parâmetros",AZ),("Camada de saída","Linear 32 → 2 e softmax\n66 parâmetros",AZ)]); F["fig_arq_mlp"]=f
 SAI=lambda: None
 Q_QCNN=[RED,("Circuito QCNN","6 qubits\n25 parâmetros",VM),("Leitura de ⟨Z₀⟩","Linear 1 → 32 | 64 par.",RX)]
 Q_MINI=[RED,("Mini-rede clássica","6 → 3 → 1\n25 parâmetros",AZ),("Projeção","Linear 1 → 32 | 64 par.",CZ)]

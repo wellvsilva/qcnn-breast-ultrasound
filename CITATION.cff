@@ -7,7 +7,7 @@ authors:
     given-names: "Wellington Viana"
     orcid: "https://orcid.org/0000-0002-9341-8726"
     affiliation: "Instituto Federal de Educação, Ciência e Tecnologia do Piauí (IFPI)"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-21"
 license: MIT
 doi: "10.5281/zenodo.25500237"
